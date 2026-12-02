@@ -125,7 +125,7 @@
               }
             ],
             "url": {
-              "raw": "{{baseUrl}}/api/v1/convocatorias/3f6a9d02-1b4e-4c85-a7d3-9e0b2c5f8a19/ranking?page=0&size=20",
+              "raw": "{{baseUrl}}/api/v1/convocatorias/3f6a9d02-1b4e-4c85-a7d3-9e0b2c5f8a19/ranking?page=-1&size=20",
               "host": [
                 "{{baseUrl}}"
               ],
@@ -139,7 +139,7 @@
               "query": [
                 {
                   "key": "page",
-                  "value": "0"
+                  "value": "-1"
                 },
                 {
                   "key": "size",
@@ -166,7 +166,7 @@
               "value": "application/json"
             }
           ],
-          "body": "{\n  \"codigo\": \"SOLICITUD_INVALIDA\",\n  \"mensaje\": \"Hay campos con datos no válidos.\",\n  \"detalles\": [\n    {\n      \"campo\": \"puntaje\",\n      \"motivo\": \"Debe ser un número mayor o igual a 0\"\n    }\n  ],\n  \"timestamp\": \"2026-12-01T19:30:00Z\",\n  \"ruta\": \"/api/v1/entrevistas\"\n}"
+          "body": "{\n  \"codigo\": \"SOLICITUD_INVALIDA\",\n  \"mensaje\": \"Hay campos con datos no válidos.\",\n  \"detalles\": [\n    {\n      \"campo\": \"page\",\n      \"motivo\": \"Debe ser un entero mayor o igual a 0\"\n    }\n  ],\n  \"timestamp\": \"2026-12-01T19:30:00Z\",\n  \"ruta\": \"/api/v1/convocatorias/3f6a9d02-1b4e-4c85-a7d3-9e0b2c5f8a19/ranking\"\n}"
         },
         {
           "name": "401 Unauthorized",
@@ -202,14 +202,7 @@
               ]
             },
             "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{token}}",
-                  "type": "string"
-                }
-              ]
+              "type": "noauth"
             }
           },
           "status": "Unauthorized",
@@ -220,7 +213,7 @@
               "value": "application/json"
             }
           ],
-          "body": "{\n  \"codigo\": \"NO_AUTENTICADO\",\n  \"mensaje\": \"Token ausente, vencido o inválido.\",\n  \"timestamp\": \"2026-12-01T19:30:00Z\",\n  \"ruta\": \"/api/v1/entrevistas\"\n}"
+          "body": "{\n  \"codigo\": \"NO_AUTENTICADO\",\n  \"mensaje\": \"Token ausente, vencido o inválido.\",\n  \"timestamp\": \"2026-12-01T19:30:00Z\",\n  \"ruta\": \"/api/v1/convocatorias/3f6a9d02-1b4e-4c85-a7d3-9e0b2c5f8a19/ranking\"\n}"
         },
         {
           "name": "404 Not Found",
@@ -233,7 +226,7 @@
               }
             ],
             "url": {
-              "raw": "{{baseUrl}}/api/v1/convocatorias/3f6a9d02-1b4e-4c85-a7d3-9e0b2c5f8a19/ranking?page=0&size=20",
+              "raw": "{{baseUrl}}/api/v1/convocatorias/a7d13f59-2004-44a6-946f-54afc9fa7ae8/ranking?page=0&size=20",
               "host": [
                 "{{baseUrl}}"
               ],
@@ -241,7 +234,7 @@
                 "api",
                 "v1",
                 "convocatorias",
-                "3f6a9d02-1b4e-4c85-a7d3-9e0b2c5f8a19",
+                "a7d13f59-2004-44a6-946f-54afc9fa7ae8",
                 "ranking"
               ],
               "query": [
@@ -274,7 +267,7 @@
               "value": "application/json"
             }
           ],
-          "body": "{\n  \"codigo\": \"RECURSO_NO_ENCONTRADO\",\n  \"mensaje\": \"No existe el recurso solicitado.\",\n  \"timestamp\": \"2026-12-01T19:30:00Z\",\n  \"ruta\": \"/api/v1/evaluaciones/5a0b7e92-4c1d-4f68-b3a7-2d8e9f0c1b55/total\"\n}"
+          "body": "{\n  \"codigo\": \"RECURSO_NO_ENCONTRADO\",\n  \"mensaje\": \"No existe el recurso solicitado.\",\n  \"timestamp\": \"2026-12-01T19:30:00Z\",\n  \"ruta\": \"/api/v1/convocatorias/a7d13f59-2004-44a6-946f-54afc9fa7ae8/ranking\"\n}"
         },
         {
           "name": "500 Internal Server Error",
@@ -328,7 +321,7 @@
               "value": "application/json"
             }
           ],
-          "body": "{\n  \"codigo\": \"ERROR_INTERNO\",\n  \"mensaje\": \"Ocurrió un error inesperado. Intente más tarde.\",\n  \"timestamp\": \"2026-12-01T19:30:00Z\",\n  \"ruta\": \"/api/v1/entrevistas\"\n}"
+          "body": "{\n  \"codigo\": \"ERROR_INTERNO\",\n  \"mensaje\": \"Ocurrió un error inesperado. Intente más tarde.\",\n  \"timestamp\": \"2026-12-01T19:30:00Z\",\n  \"ruta\": \"/api/v1/convocatorias/3f6a9d02-1b4e-4c85-a7d3-9e0b2c5f8a19/ranking\"\n}"
         }
       ]
     },
@@ -422,7 +415,7 @@
               }
             ],
             "url": {
-              "raw": "{{baseUrl}}/api/v1/evaluaciones/5a0b7e92-4c1d-4f68-b3a7-2d8e9f0c1b55/total",
+              "raw": "{{baseUrl}}/api/v1/evaluaciones/id-invalido/total",
               "host": [
                 "{{baseUrl}}"
               ],
@@ -430,7 +423,7 @@
                 "api",
                 "v1",
                 "evaluaciones",
-                "5a0b7e92-4c1d-4f68-b3a7-2d8e9f0c1b55",
+                "id-invalido",
                 "total"
               ]
             },
@@ -453,7 +446,7 @@
               "value": "application/json"
             }
           ],
-          "body": "{\n  \"codigo\": \"SOLICITUD_INVALIDA\",\n  \"mensaje\": \"Hay campos con datos no válidos.\",\n  \"detalles\": [\n    {\n      \"campo\": \"puntaje\",\n      \"motivo\": \"Debe ser un número mayor o igual a 0\"\n    }\n  ],\n  \"timestamp\": \"2026-12-01T19:30:00Z\",\n  \"ruta\": \"/api/v1/entrevistas\"\n}"
+          "body": "{\n  \"codigo\": \"SOLICITUD_INVALIDA\",\n  \"mensaje\": \"Hay campos con datos no válidos.\",\n  \"detalles\": [\n    {\n      \"campo\": \"evaluacionId\",\n      \"motivo\": \"Debe tener formato UUID\"\n    }\n  ],\n  \"timestamp\": \"2026-12-01T19:30:00Z\",\n  \"ruta\": \"/api/v1/evaluaciones/id-invalido/total\"\n}"
         },
         {
           "name": "401 Unauthorized",
@@ -479,14 +472,7 @@
               ]
             },
             "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{token}}",
-                  "type": "string"
-                }
-              ]
+              "type": "noauth"
             }
           },
           "status": "Unauthorized",
@@ -497,7 +483,7 @@
               "value": "application/json"
             }
           ],
-          "body": "{\n  \"codigo\": \"NO_AUTENTICADO\",\n  \"mensaje\": \"Token ausente, vencido o inválido.\",\n  \"timestamp\": \"2026-12-01T19:30:00Z\",\n  \"ruta\": \"/api/v1/entrevistas\"\n}"
+          "body": "{\n  \"codigo\": \"NO_AUTENTICADO\",\n  \"mensaje\": \"Token ausente, vencido o inválido.\",\n  \"timestamp\": \"2026-12-01T19:30:00Z\",\n  \"ruta\": \"/api/v1/evaluaciones/5a0b7e92-4c1d-4f68-b3a7-2d8e9f0c1b55/total\"\n}"
         },
         {
           "name": "404 Not Found",
@@ -510,7 +496,7 @@
               }
             ],
             "url": {
-              "raw": "{{baseUrl}}/api/v1/evaluaciones/5a0b7e92-4c1d-4f68-b3a7-2d8e9f0c1b55/total",
+              "raw": "{{baseUrl}}/api/v1/evaluaciones/cbaf9825-9428-48c3-ac98-60f341a2be2b/total",
               "host": [
                 "{{baseUrl}}"
               ],
@@ -518,7 +504,7 @@
                 "api",
                 "v1",
                 "evaluaciones",
-                "5a0b7e92-4c1d-4f68-b3a7-2d8e9f0c1b55",
+                "cbaf9825-9428-48c3-ac98-60f341a2be2b",
                 "total"
               ]
             },
@@ -541,7 +527,7 @@
               "value": "application/json"
             }
           ],
-          "body": "{\n  \"codigo\": \"RECURSO_NO_ENCONTRADO\",\n  \"mensaje\": \"No existe el recurso solicitado.\",\n  \"timestamp\": \"2026-12-01T19:30:00Z\",\n  \"ruta\": \"/api/v1/evaluaciones/5a0b7e92-4c1d-4f68-b3a7-2d8e9f0c1b55/total\"\n}"
+          "body": "{\n  \"codigo\": \"RECURSO_NO_ENCONTRADO\",\n  \"mensaje\": \"No existe el recurso solicitado.\",\n  \"timestamp\": \"2026-12-01T19:30:00Z\",\n  \"ruta\": \"/api/v1/evaluaciones/cbaf9825-9428-48c3-ac98-60f341a2be2b/total\"\n}"
         },
         {
           "name": "500 Internal Server Error",
@@ -585,7 +571,7 @@
               "value": "application/json"
             }
           ],
-          "body": "{\n  \"codigo\": \"ERROR_INTERNO\",\n  \"mensaje\": \"Ocurrió un error inesperado. Intente más tarde.\",\n  \"timestamp\": \"2026-12-01T19:30:00Z\",\n  \"ruta\": \"/api/v1/entrevistas\"\n}"
+          "body": "{\n  \"codigo\": \"ERROR_INTERNO\",\n  \"mensaje\": \"Ocurrió un error inesperado. Intente más tarde.\",\n  \"timestamp\": \"2026-12-01T19:30:00Z\",\n  \"ruta\": \"/api/v1/evaluaciones/5a0b7e92-4c1d-4f68-b3a7-2d8e9f0c1b55/total\"\n}"
         }
       ]
     },
@@ -638,6 +624,63 @@
       },
       "response": [
         {
+          "name": "200 OK",
+          "originalRequest": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/evaluaciones/5a0b7e92-4c1d-4f68-b3a7-2d8e9f0c1b55/criterios",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "evaluaciones",
+                "5a0b7e92-4c1d-4f68-b3a7-2d8e9f0c1b55",
+                "criterios"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"criterios\": [\n    {\n      \"criterio\": \"Títulos\",\n      \"puntaje\": 18.0\n    },\n    {\n      \"criterio\": \"Experiencia docente\",\n      \"puntaje\": 25.0\n    },\n    {\n      \"criterio\": \"Publicaciones afines\",\n      \"puntaje\": 12.0\n    },\n    {\n      \"criterio\": \"Cursos\",\n      \"puntaje\": 8.0\n    },\n    {\n      \"criterio\": \"Reconocimientos\",\n      \"puntaje\": 4.0\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"id\": \"5a0b7e92-4c1d-4f68-b3a7-2d8e9f0c1b55\",\n  \"postulacionId\": \"7d2f6c1e-3b8a-4c52-9a14-0e5b2f9d6a31\",\n  \"cumpleRequisitos\": true,\n  \"criterios\": [\n    {\n      \"criterio\": \"Títulos\",\n      \"puntaje\": 18.0\n    },\n    {\n      \"criterio\": \"Experiencia docente\",\n      \"puntaje\": 25.0\n    },\n    {\n      \"criterio\": \"Publicaciones afines\",\n      \"puntaje\": 12.0\n    },\n    {\n      \"criterio\": \"Cursos\",\n      \"puntaje\": 8.0\n    },\n    {\n      \"criterio\": \"Reconocimientos\",\n      \"puntaje\": 4.0\n    }\n  ],\n  \"puntajeEntrevista\": 25.0,\n  \"puntajeTotal\": 92.0,\n  \"actualizadoEn\": \"2026-12-01T19:30:00Z\"\n}"
+        },
+        {
           "name": "400 Bad Request",
           "originalRequest": {
             "method": "PUT",
@@ -676,7 +719,7 @@
             },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"criterios\": [\n    {\n      \"criterio\": \"Títulos\",\n      \"puntaje\": 18.0\n    },\n    {\n      \"criterio\": \"Experiencia docente\",\n      \"puntaje\": 25.0\n    },\n    {\n      \"criterio\": \"Publicaciones afines\",\n      \"puntaje\": 12.0\n    },\n    {\n      \"criterio\": \"Cursos\",\n      \"puntaje\": 8.0\n    },\n    {\n      \"criterio\": \"Reconocimientos\",\n      \"puntaje\": 4.0\n    }\n  ]\n}",
+              "raw": "{\n  \"criterios\": [\n    {\n      \"criterio\": \"Títulos\",\n      \"puntaje\": -1\n    },\n    {\n      \"criterio\": \"Experiencia docente\",\n      \"puntaje\": 25.0\n    },\n    {\n      \"criterio\": \"Publicaciones afines\",\n      \"puntaje\": 12.0\n    },\n    {\n      \"criterio\": \"Cursos\",\n      \"puntaje\": 8.0\n    },\n    {\n      \"criterio\": \"Reconocimientos\",\n      \"puntaje\": 4.0\n    }\n  ]\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -692,7 +735,7 @@
               "value": "application/json"
             }
           ],
-          "body": "{\n  \"codigo\": \"SOLICITUD_INVALIDA\",\n  \"mensaje\": \"Hay campos con datos no válidos.\",\n  \"detalles\": [\n    {\n      \"campo\": \"puntaje\",\n      \"motivo\": \"Debe ser un número mayor o igual a 0\"\n    }\n  ],\n  \"timestamp\": \"2026-12-01T19:30:00Z\",\n  \"ruta\": \"/api/v1/entrevistas\"\n}"
+          "body": "{\n  \"codigo\": \"SOLICITUD_INVALIDA\",\n  \"mensaje\": \"Hay campos con datos no válidos.\",\n  \"detalles\": [\n    {\n      \"campo\": \"criterios[0].puntaje\",\n      \"motivo\": \"Debe ser un número mayor o igual a 0\"\n    }\n  ],\n  \"timestamp\": \"2026-12-01T19:30:00Z\",\n  \"ruta\": \"/api/v1/evaluaciones/5a0b7e92-4c1d-4f68-b3a7-2d8e9f0c1b55/criterios\"\n}"
         },
         {
           "name": "401 Unauthorized",
@@ -722,14 +765,7 @@
               ]
             },
             "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{token}}",
-                  "type": "string"
-                }
-              ]
+              "type": "noauth"
             },
             "body": {
               "mode": "raw",
@@ -749,7 +785,7 @@
               "value": "application/json"
             }
           ],
-          "body": "{\n  \"codigo\": \"NO_AUTENTICADO\",\n  \"mensaje\": \"Token ausente, vencido o inválido.\",\n  \"timestamp\": \"2026-12-01T19:30:00Z\",\n  \"ruta\": \"/api/v1/entrevistas\"\n}"
+          "body": "{\n  \"codigo\": \"NO_AUTENTICADO\",\n  \"mensaje\": \"Token ausente, vencido o inválido.\",\n  \"timestamp\": \"2026-12-01T19:30:00Z\",\n  \"ruta\": \"/api/v1/evaluaciones/5a0b7e92-4c1d-4f68-b3a7-2d8e9f0c1b55/criterios\"\n}"
         },
         {
           "name": "404 Not Found",
@@ -766,7 +802,7 @@
               }
             ],
             "url": {
-              "raw": "{{baseUrl}}/api/v1/evaluaciones/5a0b7e92-4c1d-4f68-b3a7-2d8e9f0c1b55/criterios",
+              "raw": "{{baseUrl}}/api/v1/evaluaciones/cbaf9825-9428-48c3-ac98-60f341a2be2b/criterios",
               "host": [
                 "{{baseUrl}}"
               ],
@@ -774,7 +810,7 @@
                 "api",
                 "v1",
                 "evaluaciones",
-                "5a0b7e92-4c1d-4f68-b3a7-2d8e9f0c1b55",
+                "cbaf9825-9428-48c3-ac98-60f341a2be2b",
                 "criterios"
               ]
             },
@@ -806,7 +842,7 @@
               "value": "application/json"
             }
           ],
-          "body": "{\n  \"codigo\": \"RECURSO_NO_ENCONTRADO\",\n  \"mensaje\": \"No existe el recurso solicitado.\",\n  \"timestamp\": \"2026-12-01T19:30:00Z\",\n  \"ruta\": \"/api/v1/evaluaciones/5a0b7e92-4c1d-4f68-b3a7-2d8e9f0c1b55/total\"\n}"
+          "body": "{\n  \"codigo\": \"RECURSO_NO_ENCONTRADO\",\n  \"mensaje\": \"No existe el recurso solicitado.\",\n  \"timestamp\": \"2026-12-01T19:30:00Z\",\n  \"ruta\": \"/api/v1/evaluaciones/cbaf9825-9428-48c3-ac98-60f341a2be2b/criterios\"\n}"
         },
         {
           "name": "500 Internal Server Error",
@@ -863,7 +899,7 @@
               "value": "application/json"
             }
           ],
-          "body": "{\n  \"codigo\": \"ERROR_INTERNO\",\n  \"mensaje\": \"Ocurrió un error inesperado. Intente más tarde.\",\n  \"timestamp\": \"2026-12-01T19:30:00Z\",\n  \"ruta\": \"/api/v1/entrevistas\"\n}"
+          "body": "{\n  \"codigo\": \"ERROR_INTERNO\",\n  \"mensaje\": \"Ocurrió un error inesperado. Intente más tarde.\",\n  \"timestamp\": \"2026-12-01T19:30:00Z\",\n  \"ruta\": \"/api/v1/evaluaciones/5a0b7e92-4c1d-4f68-b3a7-2d8e9f0c1b55/criterios\"\n}"
         }
       ]
     },
@@ -1005,7 +1041,7 @@
             },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"postulacionId\": \"7d2f6c1e-3b8a-4c52-9a14-0e5b2f9d6a31\",\n  \"fecha\": \"2026-12-10\",\n  \"puntaje\": 25.0,\n  \"observaciones\": \"Domina los contenidos de la asignatura y la planificación de clase.\"\n}",
+              "raw": "{\n  \"postulacionId\": \"7d2f6c1e-3b8a-4c52-9a14-0e5b2f9d6a31\",\n  \"fecha\": \"2026-12-10\",\n  \"puntaje\": -1,\n  \"observaciones\": \"Domina los contenidos de la asignatura y la planificación de clase.\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -1049,14 +1085,7 @@
               ]
             },
             "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{token}}",
-                  "type": "string"
-                }
-              ]
+              "type": "noauth"
             },
             "body": {
               "mode": "raw",
@@ -1115,7 +1144,7 @@
             },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"postulacionId\": \"7d2f6c1e-3b8a-4c52-9a14-0e5b2f9d6a31\",\n  \"fecha\": \"2026-12-10\",\n  \"puntaje\": 25.0,\n  \"observaciones\": \"Domina los contenidos de la asignatura y la planificación de clase.\"\n}",
+              "raw": "{\n  \"postulacionId\": \"ae3b009d-8f9f-42b3-90aa-d1a75ce90211\",\n  \"fecha\": \"2026-12-10\",\n  \"puntaje\": 25.0,\n  \"observaciones\": \"Domina los contenidos de la asignatura y la planificación de clase.\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -1131,7 +1160,7 @@
               "value": "application/json"
             }
           ],
-          "body": "{\n  \"codigo\": \"RECURSO_NO_ENCONTRADO\",\n  \"mensaje\": \"No existe el recurso solicitado.\",\n  \"timestamp\": \"2026-12-01T19:30:00Z\",\n  \"ruta\": \"/api/v1/evaluaciones/5a0b7e92-4c1d-4f68-b3a7-2d8e9f0c1b55/total\"\n}"
+          "body": "{\n  \"codigo\": \"RECURSO_NO_ENCONTRADO\",\n  \"mensaje\": \"No existe el recurso solicitado.\",\n  \"timestamp\": \"2026-12-01T19:30:00Z\",\n  \"ruta\": \"/api/v1/entrevistas\"\n}"
         },
         {
           "name": "500 Internal Server Error",
@@ -1334,7 +1363,7 @@
             },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"formato\": \"pdf\",\n  \"incluirRanking\": true\n}",
+              "raw": "{\n  \"formato\": \"docx\",\n  \"incluirRanking\": true\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -1350,7 +1379,7 @@
               "value": "application/json"
             }
           ],
-          "body": "{\n  \"codigo\": \"SOLICITUD_INVALIDA\",\n  \"mensaje\": \"Hay campos con datos no válidos.\",\n  \"detalles\": [\n    {\n      \"campo\": \"puntaje\",\n      \"motivo\": \"Debe ser un número mayor o igual a 0\"\n    }\n  ],\n  \"timestamp\": \"2026-12-01T19:30:00Z\",\n  \"ruta\": \"/api/v1/entrevistas\"\n}"
+          "body": "{\n  \"codigo\": \"SOLICITUD_INVALIDA\",\n  \"mensaje\": \"Hay campos con datos no válidos.\",\n  \"detalles\": [\n    {\n      \"campo\": \"formato\",\n      \"motivo\": \"El único formato admitido es pdf\"\n    }\n  ],\n  \"timestamp\": \"2026-12-01T19:30:00Z\",\n  \"ruta\": \"/api/v1/convocatorias/3f6a9d02-1b4e-4c85-a7d3-9e0b2c5f8a19/informes\"\n}"
         },
         {
           "name": "401 Unauthorized",
@@ -1380,14 +1409,7 @@
               ]
             },
             "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{token}}",
-                  "type": "string"
-                }
-              ]
+              "type": "noauth"
             },
             "body": {
               "mode": "raw",
@@ -1407,7 +1429,7 @@
               "value": "application/json"
             }
           ],
-          "body": "{\n  \"codigo\": \"NO_AUTENTICADO\",\n  \"mensaje\": \"Token ausente, vencido o inválido.\",\n  \"timestamp\": \"2026-12-01T19:30:00Z\",\n  \"ruta\": \"/api/v1/entrevistas\"\n}"
+          "body": "{\n  \"codigo\": \"NO_AUTENTICADO\",\n  \"mensaje\": \"Token ausente, vencido o inválido.\",\n  \"timestamp\": \"2026-12-01T19:30:00Z\",\n  \"ruta\": \"/api/v1/convocatorias/3f6a9d02-1b4e-4c85-a7d3-9e0b2c5f8a19/informes\"\n}"
         },
         {
           "name": "404 Not Found",
@@ -1424,7 +1446,7 @@
               }
             ],
             "url": {
-              "raw": "{{baseUrl}}/api/v1/convocatorias/3f6a9d02-1b4e-4c85-a7d3-9e0b2c5f8a19/informes",
+              "raw": "{{baseUrl}}/api/v1/convocatorias/a7d13f59-2004-44a6-946f-54afc9fa7ae8/informes",
               "host": [
                 "{{baseUrl}}"
               ],
@@ -1432,7 +1454,7 @@
                 "api",
                 "v1",
                 "convocatorias",
-                "3f6a9d02-1b4e-4c85-a7d3-9e0b2c5f8a19",
+                "a7d13f59-2004-44a6-946f-54afc9fa7ae8",
                 "informes"
               ]
             },
@@ -1464,7 +1486,7 @@
               "value": "application/json"
             }
           ],
-          "body": "{\n  \"codigo\": \"RECURSO_NO_ENCONTRADO\",\n  \"mensaje\": \"No existe el recurso solicitado.\",\n  \"timestamp\": \"2026-12-01T19:30:00Z\",\n  \"ruta\": \"/api/v1/evaluaciones/5a0b7e92-4c1d-4f68-b3a7-2d8e9f0c1b55/total\"\n}"
+          "body": "{\n  \"codigo\": \"RECURSO_NO_ENCONTRADO\",\n  \"mensaje\": \"No existe el recurso solicitado.\",\n  \"timestamp\": \"2026-12-01T19:30:00Z\",\n  \"ruta\": \"/api/v1/convocatorias/a7d13f59-2004-44a6-946f-54afc9fa7ae8/informes\"\n}"
         },
         {
           "name": "500 Internal Server Error",
@@ -1521,7 +1543,7 @@
               "value": "application/json"
             }
           ],
-          "body": "{\n  \"codigo\": \"ERROR_INTERNO\",\n  \"mensaje\": \"Ocurrió un error inesperado. Intente más tarde.\",\n  \"timestamp\": \"2026-12-01T19:30:00Z\",\n  \"ruta\": \"/api/v1/entrevistas\"\n}"
+          "body": "{\n  \"codigo\": \"ERROR_INTERNO\",\n  \"mensaje\": \"Ocurrió un error inesperado. Intente más tarde.\",\n  \"timestamp\": \"2026-12-01T19:30:00Z\",\n  \"ruta\": \"/api/v1/convocatorias/3f6a9d02-1b4e-4c85-a7d3-9e0b2c5f8a19/informes\"\n}"
         }
       ]
     }

@@ -93,7 +93,7 @@ paths:
                 codigo: RECURSO_NO_ENCONTRADO
                 mensaje: No existe el recurso solicitado.
                 timestamp: '2026-12-01T19:30:00Z'
-                ruta: /api/v1/convocatorias/3f6a9d02-1b4e-4c85-a7d3-9e0b2c5f8a19/ranking
+                ruta: /api/v1/convocatorias/a7d13f59-2004-44a6-946f-54afc9fa7ae8/ranking
         '500':
           description: Error inesperado al consultar los datos.
           content:
@@ -157,7 +157,7 @@ paths:
                 - campo: evaluacionId
                   motivo: Debe tener formato UUID
                 timestamp: '2026-12-01T19:30:00Z'
-                ruta: /api/v1/evaluaciones/5a0b7e92-4c1d-4f68-b3a7-2d8e9f0c1b55/total
+                ruta: /api/v1/evaluaciones/id-invalido/total
         '401':
           description: Token JWT ausente, vencido o inválido.
           content:
@@ -179,7 +179,7 @@ paths:
                 codigo: RECURSO_NO_ENCONTRADO
                 mensaje: No existe el recurso solicitado.
                 timestamp: '2026-12-01T19:30:00Z'
-                ruta: /api/v1/evaluaciones/5a0b7e92-4c1d-4f68-b3a7-2d8e9f0c1b55/total
+                ruta: /api/v1/evaluaciones/cbaf9825-9428-48c3-ac98-60f341a2be2b/total
         '500':
           description: Error inesperado al consultar los datos.
           content:
@@ -266,10 +266,48 @@ paths:
                   "puntajeTotal": 92.0,
                   "actualizadoEn": "2026-12-01T19:30:00Z"
                 }
-        '400': { $ref: '#/components/responses/SolicitudInvalida' }
-        '401': { $ref: '#/components/responses/NoAutenticado' }
-        '404': { $ref: '#/components/responses/NoEncontrado' }
-        '500': { $ref: '#/components/responses/ErrorInterno' }
+        '400':
+          description: La solicitud tiene datos inválidos o faltantes.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+              example:
+                codigo: SOLICITUD_INVALIDA
+                mensaje: Hay campos con datos no válidos.
+                detalles:
+                  - { campo: 'criterios[0].puntaje', motivo: Debe ser un número mayor o igual a 0 }
+                timestamp: '2026-12-01T19:30:00Z'
+                ruta: /api/v1/evaluaciones/5a0b7e92-4c1d-4f68-b3a7-2d8e9f0c1b55/criterios
+        '401':
+          description: Falta el token o no es válido.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+              example:
+                codigo: NO_AUTENTICADO
+                mensaje: Token ausente, vencido o inválido.
+                timestamp: '2026-12-01T19:30:00Z'
+                ruta: /api/v1/evaluaciones/5a0b7e92-4c1d-4f68-b3a7-2d8e9f0c1b55/criterios
+        '404':
+          description: La evaluación no existe.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+              example:
+                codigo: RECURSO_NO_ENCONTRADO
+                mensaje: No existe el recurso solicitado.
+                timestamp: '2026-12-01T19:30:00Z'
+                ruta: /api/v1/evaluaciones/cbaf9825-9428-48c3-ac98-60f341a2be2b/criterios
+        '500':
+          description: Error inesperado del servidor.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+              example:
+                codigo: ERROR_INTERNO
+                mensaje: Ocurrió un error inesperado. Intente más tarde.
+                timestamp: '2026-12-01T19:30:00Z'
+                ruta: /api/v1/evaluaciones/5a0b7e92-4c1d-4f68-b3a7-2d8e9f0c1b55/criterios
   /api/v1/entrevistas:
     post:
       tags: [Entrevistas]
@@ -302,10 +340,48 @@ paths:
                   "puntaje": 25.0,
                   "observaciones": "Domina los contenidos de la asignatura y la planificación de clase."
                 }
-        '400': { $ref: '#/components/responses/SolicitudInvalida' }
-        '401': { $ref: '#/components/responses/NoAutenticado' }
-        '404': { $ref: '#/components/responses/NoEncontrado' }
-        '500': { $ref: '#/components/responses/ErrorInterno' }
+        '400':
+          description: La solicitud tiene datos inválidos o faltantes.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+              example:
+                codigo: SOLICITUD_INVALIDA
+                mensaje: Hay campos con datos no válidos.
+                detalles:
+                  - { campo: puntaje, motivo: Debe ser un número mayor o igual a 0 }
+                timestamp: '2026-12-01T19:30:00Z'
+                ruta: /api/v1/entrevistas
+        '401':
+          description: Falta el token o no es válido.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+              example:
+                codigo: NO_AUTENTICADO
+                mensaje: Token ausente, vencido o inválido.
+                timestamp: '2026-12-01T19:30:00Z'
+                ruta: /api/v1/entrevistas
+        '404':
+          description: La postulación no existe.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+              example:
+                codigo: RECURSO_NO_ENCONTRADO
+                mensaje: No existe el recurso solicitado.
+                timestamp: '2026-12-01T19:30:00Z'
+                ruta: /api/v1/entrevistas
+        '500':
+          description: Error inesperado del servidor.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+              example:
+                codigo: ERROR_INTERNO
+                mensaje: Ocurrió un error inesperado. Intente más tarde.
+                timestamp: '2026-12-01T19:30:00Z'
+                ruta: /api/v1/entrevistas
   /api/v1/convocatorias/{convocatoriaId}/informes:
     post:
       tags: [Convocatorias]
@@ -338,10 +414,48 @@ paths:
                   "generadoEn": "2026-12-15T10:00:00Z",
                   "urlDescarga": "/api/v1/informes/2e8c4a16-7f5b-4b93-9d20-8a1c6e3f5b77"
                 }
-        '400': { $ref: '#/components/responses/SolicitudInvalida' }
-        '401': { $ref: '#/components/responses/NoAutenticado' }
-        '404': { $ref: '#/components/responses/NoEncontrado' }
-        '500': { $ref: '#/components/responses/ErrorInterno' }
+        '400':
+          description: La solicitud tiene datos inválidos o faltantes.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+              example:
+                codigo: SOLICITUD_INVALIDA
+                mensaje: Hay campos con datos no válidos.
+                detalles:
+                  - { campo: formato, motivo: El único formato admitido es pdf }
+                timestamp: '2026-12-01T19:30:00Z'
+                ruta: /api/v1/convocatorias/3f6a9d02-1b4e-4c85-a7d3-9e0b2c5f8a19/informes
+        '401':
+          description: Falta el token o no es válido.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+              example:
+                codigo: NO_AUTENTICADO
+                mensaje: Token ausente, vencido o inválido.
+                timestamp: '2026-12-01T19:30:00Z'
+                ruta: /api/v1/convocatorias/3f6a9d02-1b4e-4c85-a7d3-9e0b2c5f8a19/informes
+        '404':
+          description: La convocatoria no existe.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+              example:
+                codigo: RECURSO_NO_ENCONTRADO
+                mensaje: No existe el recurso solicitado.
+                timestamp: '2026-12-01T19:30:00Z'
+                ruta: /api/v1/convocatorias/a7d13f59-2004-44a6-946f-54afc9fa7ae8/informes
+        '500':
+          description: Error inesperado del servidor.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+              example:
+                codigo: ERROR_INTERNO
+                mensaje: Ocurrió un error inesperado. Intente más tarde.
+                timestamp: '2026-12-01T19:30:00Z'
+                ruta: /api/v1/convocatorias/3f6a9d02-1b4e-4c85-a7d3-9e0b2c5f8a19/informes
 components:
   securitySchemes:
     bearerAuth:
@@ -477,46 +591,3 @@ components:
         ruta:
           type: string
           example: /api/v1/evaluaciones/5a0b7e92-4c1d-4f68-b3a7-2d8e9f0c1b55/total
-  responses:
-    SolicitudInvalida:
-      description: La solicitud tiene datos inválidos o faltantes.
-      content:
-        application/json:
-          schema: { $ref: '#/components/schemas/Error' }
-          example:
-            codigo: SOLICITUD_INVALIDA
-            mensaje: Hay campos con datos no válidos.
-            detalles:
-              - { campo: puntaje, motivo: Debe ser un número mayor o igual a 0 }
-            timestamp: '2026-12-01T19:30:00Z'
-            ruta: /api/v1/entrevistas
-    NoAutenticado:
-      description: Falta el token o no es válido.
-      content:
-        application/json:
-          schema: { $ref: '#/components/schemas/Error' }
-          example:
-            codigo: NO_AUTENTICADO
-            mensaje: Token ausente, vencido o inválido.
-            timestamp: '2026-12-01T19:30:00Z'
-            ruta: /api/v1/entrevistas
-    NoEncontrado:
-      description: El recurso no existe.
-      content:
-        application/json:
-          schema: { $ref: '#/components/schemas/Error' }
-          example:
-            codigo: RECURSO_NO_ENCONTRADO
-            mensaje: No existe el recurso solicitado.
-            timestamp: '2026-12-01T19:30:00Z'
-            ruta: /api/v1/evaluaciones/5a0b7e92-4c1d-4f68-b3a7-2d8e9f0c1b55/total
-    ErrorInterno:
-      description: Error inesperado del servidor.
-      content:
-        application/json:
-          schema: { $ref: '#/components/schemas/Error' }
-          example:
-            codigo: ERROR_INTERNO
-            mensaje: Ocurrió un error inesperado. Intente más tarde.
-            timestamp: '2026-12-01T19:30:00Z'
-            ruta: /api/v1/entrevistas
