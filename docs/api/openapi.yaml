@@ -17,7 +17,70 @@ tags:
   - name: Convocatorias
 security:
   - bearerAuth: []
-paths: {}
+paths:
+  /api/v1/convocatorias/{convocatoriaId}/ranking:
+    get:
+      tags: [Convocatorias]
+      summary: Lista paginada del ranking de postulantes de una convocatoria
+      parameters:
+        - $ref: '#/components/parameters/ConvocatoriaId'
+        - $ref: '#/components/parameters/Pagina'
+        - $ref: '#/components/parameters/Tamanio'
+      responses:
+        '200':
+          description: Página del ranking, de mayor a menor puntaje total.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/PaginaRanking' }
+              example:
+                items:
+                  - posicion: 1
+                    postulacionId: 7d2f6c1e-3b8a-4c52-9a14-0e5b2f9d6a31
+                    postulante: Andrea Paola Mendoza Cedeño
+                    puntajeTotal: 92.0
+                    cumpleRequisitos: true
+                  - posicion: 2
+                    postulacionId: 1c9e4a8b-5d3f-4e77-8b02-6f1a3c7d9e44
+                    postulante: Luis Fernando Vera Intriago
+                    puntajeTotal: 88.0
+                    cumpleRequisitos: true
+                page: 0
+                size: 20
+                totalElements: 2
+                totalPages: 1
+        '400': { $ref: '#/components/responses/SolicitudInvalida' }
+        '401': { $ref: '#/components/responses/NoAutenticado' }
+        '404': { $ref: '#/components/responses/NoEncontrado' }
+        '500': { $ref: '#/components/responses/ErrorInterno' }
+  /api/v1/evaluaciones/{evaluacionId}/total:
+    get:
+      tags: [Evaluaciones]
+      summary: Consulta el puntaje total de una evaluación por su identificador
+      parameters:
+        - $ref: '#/components/parameters/EvaluacionId'
+      responses:
+        '200':
+          description: Evaluación con su puntaje por criterio y su total.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Evaluacion' }
+              example:
+                id: 5a0b7e92-4c1d-4f68-b3a7-2d8e9f0c1b55
+                postulacionId: 7d2f6c1e-3b8a-4c52-9a14-0e5b2f9d6a31
+                cumpleRequisitos: true
+                criterios:
+                  - { criterio: Títulos, puntaje: 18.0 }
+                  - { criterio: Experiencia docente, puntaje: 25.0 }
+                  - { criterio: Publicaciones afines, puntaje: 12.0 }
+                  - { criterio: Cursos, puntaje: 8.0 }
+                  - { criterio: Reconocimientos, puntaje: 4.0 }
+                puntajeEntrevista: 25.0
+                puntajeTotal: 92.0
+                actualizadoEn: '2026-12-01T19:30:00Z'
+        '400': { $ref: '#/components/responses/SolicitudInvalida' }
+        '401': { $ref: '#/components/responses/NoAutenticado' }
+        '404': { $ref: '#/components/responses/NoEncontrado' }
+        '500': { $ref: '#/components/responses/ErrorInterno' }
 components:
   securitySchemes:
     bearerAuth:
