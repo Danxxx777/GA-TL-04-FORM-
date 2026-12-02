@@ -24,8 +24,8 @@ Repositorio de esta actividad: [GA-TL-04-FORM-](https://github.com/Danxxx777/GA-
 - `docs/api/openapi.yaml`: contrato OpenAPI 3.0.3 con los cinco endpoints.
 - `docs/api/SSDC-ms-evaluacion.postman_collection.json`: colección de Postman.
 - `docs/api/SSDC-local.postman_environment.json`: entorno con `baseUrl` y `token`.
-- `docs/api/validacion-swagger.png`: captura de Swagger Editor incorporada por el equipo.
-- `docs/diseno-api.tex`: documento de diseño, trazabilidad, aportes y declaraciones.
+- `docs/api/validacion-swagger.png`: captura de una revisión previa en Swagger Editor. Se actualizará tras validar el contrato de entrega.
+- `docs/diseno-api.tex` y `docs/diseno-api.pdf`: documento de diseño, trazabilidad, aportes y declaraciones.
 
 Los archivos `docs/ga-tl-04.tex`, `docs/ga-tl-04-preparacion.pdf` y los JSON cuyo nombre comienza por `ssdc.postman_` corresponden a la preparación inicial. Para integrar la entrega utilizamos los archivos enumerados arriba.
 
@@ -62,7 +62,7 @@ El contrato describe el comportamiento previsto del API. Su validación y los ej
 2. Seleccionar el entorno **SSDC local**.
 3. Ajustar `baseUrl` a la dirección del entorno, sin barra final. El valor local previsto es `http://localhost:8080`.
 4. Introducir un token válido en la variable local `token` cuando se disponga del servicio de autenticación. No publicar tokens reales.
-5. Revisar que las solicitudes y sus ejemplos coincidan con la versión integrada de `openapi.yaml`.
+5. Las cinco solicitudes guardadas incluyen 25 ejemplos de respuesta sincronizados con `openapi.yaml`. Los ejemplos de error muestran la solicitud asociada. Para ejecutar las solicitudes se necesita un servidor del API.
 
 ## Compilación del documento
 
@@ -77,8 +77,8 @@ El resultado esperado es `docs/diseno-api.pdf`. Antes de entregar, revisamos su 
 
 ## Cierre de la entrega
 
-Queda pendiente completar los aportes y las declaraciones individuales en `docs/diseno-api.tex`, incorporar su PDF compilado y el PDF de una página para el SGA, y comprobar la correspondencia final entre OpenAPI, Postman y la captura de validación.
+El documento de diseño incluye el commit individual de cada integrante. Queda pendiente actualizar la captura de Swagger Editor con la versión final del contrato.
 
-En el SGA entregamos únicamente el PDF de una página con los datos del grupo y la URL completa del repositorio en una sola línea. La guía indica que los archivos deben estar en el repositorio del PFC; corresponde confirmar con el docente la aceptación de este repositorio separado.
+En el SGA entregamos únicamente el PDF de una página con los datos del grupo y la URL completa del [repositorio de este taller](https://github.com/Danxxx777/GA-TL-04-FORM-) en una sola línea. El equipo confirmó la autorización del docente para usar este repositorio.
 
 Después de entregar, solicitamos retroalimentación al docente. Respondemos al issue indicando los cambios aplicados antes de implementar el contrato en PE-U2.

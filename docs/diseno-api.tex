@@ -4,11 +4,12 @@
 \usepackage[spanish]{babel}
 \usepackage[margin=1.8cm]{geometry}
 \usepackage{booktabs,array,url,hyperref}
-\usepackage{titlesec}
-\titlespacing*{\section}{0pt}{6pt}{2pt}
-\titleformat{\section}{\normalfont\normalsize\bfseries}{\thesection.}{0.4em}{}
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{\z@}{-6pt}{2pt}{\normalfont\normalsize\bfseries}}
+\renewcommand{\@seccntformat}[1]{\csname the#1\endcsname.\hspace{0.4em}}
+\makeatother
 \setlength{\parskip}{2pt}\setlength{\parindent}{0pt}
-\pagestyle{empty}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
 \begin{document}
 \begin{center}
 {\large\textbf{GA-TL-04: Diseño y documentación del API REST con OpenAPI}}\\[2pt]
@@ -19,9 +20,9 @@ UTEQ -- Aplicaciones Distribuidas (ISR-701), paralelo A -- Equipo CGLS -- diciem
 El contrato \texttt{docs/api/openapi.yaml} (OpenAPI 3.0.3) describe \texttt{ms-evaluacion}, el microservicio que atiende el proceso central del SSDC: calificar a los postulantes con la matriz de valoración y la entrevista, obtener el ranking y generar el informe. Los nombres de recursos parten de la tabla de servicios del taller GA-TL-02.
 
 \section{Decisiones de diseño}
-\textbf{Recursos y versionado.} Se usan sustantivos en plural (\texttt{/evaluaciones}, \texttt{/entrevistas}, \texttt{/informes}) bajo \texttt{/api/v1}. \texttt{ranking}, \texttt{total} y \texttt{criterios} son subrecursos de una convocatoria o de una evaluaci\'on, no verbos: el ranking es una vista de lista de la convocatoria. El informe se expone como \texttt{/informes} (plural) porque el recurso es la colecci\'on de informes de la convocatoria.
+\textbf{Recursos y versionado.} El prefijo \texttt{/api/v1} identifica la versión. Los recursos usan sustantivos en plural: \texttt{/evaluaciones}, \texttt{/entrevistas} e \texttt{/informes}. \texttt{ranking}, \texttt{total} y \texttt{criterios} son vistas o subrecursos de una convocatoria o de una evaluación. \texttt{/informes} representa la colección de informes de la convocatoria.
 
-\textbf{M\'etodos y c\'odigos.} \texttt{GET} consulta y devuelve 200. \texttt{PUT} reemplaza los puntajes por criterio de una evaluaci\'on y devuelve 200, porque repetirlo con los mismos datos da el mismo resultado. \texttt{POST} crea una entrevista o un informe y devuelve 201. Toda ruta puede responder 400 (datos inv\'alidos), 401 (sin token v\'alido), 404 (el identificador no existe) y 500 (fallo inesperado).
+\textbf{Métodos y códigos.} \texttt{GET} consulta y devuelve 200. \texttt{PUT} reemplaza el conjunto de puntajes por criterio y devuelve 200 con la evaluación actualizada. Repetir la misma solicitud deja esos puntajes iguales. Los dos \texttt{POST} devuelven 201 al crear una entrevista o un informe. Los errores son 400 para datos inválidos, 401 para un token ausente o inválido, 404 si el recurso asociado no existe y 500 ante un fallo inesperado.
 
 \textbf{Paginaci\'on.} El ranking es un listado, por lo que acepta \texttt{page} (desde 0) y \texttt{size} (1 a 100, por defecto 20) y responde con \texttt{items}, \texttt{page}, \texttt{size}, \texttt{totalElements} y \texttt{totalPages}.
 
@@ -30,40 +31,39 @@ El contrato \texttt{docs/api/openapi.yaml} (OpenAPI 3.0.3) describe \texttt{ms-e
 \textbf{Formato de errores.} Todos los endpoints devuelven el mismo objeto con \texttt{codigo} (estable, en may\'usculas), \texttt{mensaje}, \texttt{detalles} (por campo, solo en 400), \texttt{timestamp} y \texttt{ruta}. Quien consume el API trata cualquier error igual y puede distinguirlo por \texttt{codigo}.
 
 \section{Endpoints y requisitos funcionales}
-{\small
-\begin{tabular}{@{}p{6.1cm}p{1.6cm}p{8.4cm}@{}}
+\begin{tabular}{@{}L{1.35cm}L{6.1cm}L{1.45cm}L{7.2cm}@{}}
 \toprule
-\textbf{Endpoint} & \textbf{RF} & \textbf{Requisito que atiende}\\
+\textbf{Método} & \textbf{Ruta} & \textbf{RF} & \textbf{Requisito que atiende}\\
 \midrule
-\path|GET /api/v1/convocatorias/{id}/ranking| & RF-08 & Ver a los postulantes ordenados por puntaje total.\\
-\path|GET /api/v1/evaluaciones/{id}/total| & RF-06, RF-04 & Sumar los puntajes autom\'aticamente; la respuesta indica si cumple los requisitos m\'inimos.\\
-\path|PUT /api/v1/evaluaciones/{id}/criterios| & RF-05, RF-06 & Calificar la hoja de vida con la matriz de valoraci\'on.\\
-\path|POST /api/v1/entrevistas| & RF-07 & Registrar el puntaje de la entrevista.\\
-\path|POST /api/v1/convocatorias/{id}/informes| & RF-09 & Generar el informe con la matriz y los puntajes.\\
+\texttt{GET} & \path|/api/v1/convocatorias/{convocatoriaId}/ranking| & RF-08 & Ver a los postulantes ordenados por puntaje total.\\
+\texttt{GET} & \path|/api/v1/evaluaciones/{evaluacionId}/total| & RF-06, RF-04 & Sumar los puntajes e indicar si cumple los requisitos mínimos.\\
+\texttt{PUT} & \path|/api/v1/evaluaciones/{evaluacionId}/criterios| & RF-05, RF-06 & Calificar la hoja de vida con la matriz de valoración.\\
+\texttt{POST} & \path|/api/v1/entrevistas| & RF-07 & Registrar el puntaje de la entrevista.\\
+\texttt{POST} & \path|/api/v1/convocatorias/{convocatoriaId}/informes| & RF-09 & Generar el informe con la matriz y los puntajes.\\
 \bottomrule
-\end{tabular}}
+\end{tabular}
 
 RF-11 (acceso por rol) se aplica a todos mediante Bearer JWT.
 
+\newpage
 \section{Aportes de los integrantes}
-{\small
-\begin{tabular}{@{}p{4.2cm}p{9.0cm}p{3.0cm}@{}}
+\begin{tabular}{@{}L{4.2cm}L{9.0cm}L{3.0cm}@{}}
 \toprule
 \textbf{Integrante} & \textbf{Aporte} & \textbf{Commits}\\
 \midrule
-Coronel G\'omez Khriz Alexander & COMPLETAR con su aporte real & COMPLETAR\\
-Giraldo Cagua Diego Jos\'e & COMPLETAR con su aporte real & COMPLETAR\\
-Loor Mendoza Byron Daniel & COMPLETAR con su aporte real & COMPLETAR\\
+Coronel Gómez Khriz Alexander & Sincronizó los ejemplos de OpenAPI y Postman, añadió el ejemplo 200 del \texttt{PUT} de criterios e integró los aportes y las declaraciones del equipo. Preparó los PDF de diseño y del SGA. & \path|63cfe68|\\
+Giraldo Cagua Diego José & Integró las operaciones de actualización de criterios (RF-05 y RF-06), registro de entrevistas (RF-07) y generación de informes (RF-09), con cuerpos de solicitud, ejemplos y referencias a los esquemas compartidos. & \path|80f7a73|\\
+Loor Mendoza Byron Daniel & Documentó las consultas \texttt{GET} del ranking paginado por convocatoria (RF-08) y del total por evaluación (RF-06), con parámetros, ejemplos y respuestas. Justificó el diseño en el README y reportó que, durante su revisión de ambas consultas en Swagger Editor, aparecieron advertencias por definiciones aún sin uso. & \path|6a9b84a|, \path|d934c5b|\\
 Silva Trivi\~no John Jairo & Base del contrato (seguridad Bearer JWT, formato \'unico de error y respuestas reutilizables), colecci\'on y entorno de Postman, y validaci\'on del contrato en Swagger Editor con captura. & \path|e1af5f3|, \path|11be29b|, \path|dda072a|\\
 \bottomrule
-\end{tabular}}
+\end{tabular}
 
 \section{Declaraci\'on de uso de inteligencia artificial}
-El equipo escribi\'o por s\'i mismo el contrato \texttt{openapi.yaml}, la colecci\'on de Postman y este documento. Se us\'o Claude (Anthropic, modelo Claude Sonnet 5.5) solo en tareas puntuales, y cada integrante declara su uso:
+Cada integrante describe el alcance de su uso de IA. Las herramientas declaradas incluyen Codex y Claude (Anthropic, modelo declarado Claude Sonnet 5.5).
 \begin{itemize}\setlength{\itemsep}{0pt}
-\item Coronel G\'omez Khriz Alexander: COMPLETAR qu\'e revis\'o o cambi\'o.
-\item Giraldo Cagua Diego Jos\'e: COMPLETAR qu\'e revis\'o o cambi\'o.
-\item Loor Mendoza Byron Daniel: COMPLETAR qu\'e revis\'o o cambi\'o.
+\item Coronel Gómez Khriz Alexander: Utilicé Codex para comparar y actualizar los ejemplos de OpenAPI y Postman, integrar los aportes y las declaraciones proporcionadas por el equipo, y preparar y comprobar los PDF de diseño y del SGA.
+\item Giraldo Cagua Diego José: Usé Codex para preparar el bloque de OpenAPI a partir del contrato base y para validar el YAML. Integré el bloque y publiqué el commit desde mi cuenta.
+\item Loor Mendoza Byron Daniel: Utilicé Codex para revisar la ortografía, la puntuación y la claridad de la justificación que había redactado en el README, y para resolver dudas sobre los parámetros de ruta y de consulta, los tipos de datos y sus formatos en OpenAPI. Revisé las sugerencias antes de incorporarlas y conservé el sentido de mis explicaciones y las decisiones del proyecto. El diseño, la elaboración de los archivos y las comprobaciones estuvieron a cargo de los integrantes responsables.
 \item Silva Trivi\~no John Jairo: escribi\'o la seguridad Bearer JWT, el formato \'unico de error y la colecci\'on de Postman, y valid\'o el contrato en Swagger Editor. Us\'o la IA solo para sugerir nombres alternativos de c\'odigos de error, que \'el decidi\'o.
 \end{itemize}
 El historial de commits de cada integrante respalda su aporte. El equipo se responsabiliza del contenido.
