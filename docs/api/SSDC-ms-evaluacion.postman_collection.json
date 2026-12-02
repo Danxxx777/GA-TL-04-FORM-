@@ -1,0 +1,1529 @@
+{
+  "info": {
+    "name": "API de Evaluación del SSDC (ms-evaluacion)",
+    "description": "Colección de los 5 endpoints del contrato openapi.yaml. Usa las variables baseUrl y token del entorno.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "item": [
+    {
+      "name": "GET /api/v1/convocatorias/{convocatoriaId}/ranking",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/convocatorias/3f6a9d02-1b4e-4c85-a7d3-9e0b2c5f8a19/ranking?page=0&size=20",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "convocatorias",
+            "3f6a9d02-1b4e-4c85-a7d3-9e0b2c5f8a19",
+            "ranking"
+          ],
+          "query": [
+            {
+              "key": "page",
+              "value": "0"
+            },
+            {
+              "key": "size",
+              "value": "20"
+            }
+          ]
+        },
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "200 OK",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/convocatorias/3f6a9d02-1b4e-4c85-a7d3-9e0b2c5f8a19/ranking?page=0&size=20",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "convocatorias",
+                "3f6a9d02-1b4e-4c85-a7d3-9e0b2c5f8a19",
+                "ranking"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "20"
+                }
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"items\": [\n    {\n      \"posicion\": 1,\n      \"postulacionId\": \"7d2f6c1e-3b8a-4c52-9a14-0e5b2f9d6a31\",\n      \"postulante\": \"Andrea Paola Mendoza Cedeño\",\n      \"puntajeTotal\": 92.0,\n      \"cumpleRequisitos\": true\n    },\n    {\n      \"posicion\": 2,\n      \"postulacionId\": \"1c9e4a8b-5d3f-4e77-8b02-6f1a3c7d9e44\",\n      \"postulante\": \"Luis Fernando Vera Intriago\",\n      \"puntajeTotal\": 88.0,\n      \"cumpleRequisitos\": true\n    }\n  ],\n  \"page\": 0,\n  \"size\": 20,\n  \"totalElements\": 2,\n  \"totalPages\": 1\n}"
+        },
+        {
+          "name": "400 Bad Request",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/convocatorias/3f6a9d02-1b4e-4c85-a7d3-9e0b2c5f8a19/ranking?page=0&size=20",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "convocatorias",
+                "3f6a9d02-1b4e-4c85-a7d3-9e0b2c5f8a19",
+                "ranking"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "20"
+                }
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "status": "Bad Request",
+          "code": 400,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"codigo\": \"SOLICITUD_INVALIDA\",\n  \"mensaje\": \"Hay campos con datos no válidos.\",\n  \"detalles\": [\n    {\n      \"campo\": \"puntaje\",\n      \"motivo\": \"Debe ser un número mayor o igual a 0\"\n    }\n  ],\n  \"timestamp\": \"2026-12-01T19:30:00Z\",\n  \"ruta\": \"/api/v1/entrevistas\"\n}"
+        },
+        {
+          "name": "401 Unauthorized",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/convocatorias/3f6a9d02-1b4e-4c85-a7d3-9e0b2c5f8a19/ranking?page=0&size=20",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "convocatorias",
+                "3f6a9d02-1b4e-4c85-a7d3-9e0b2c5f8a19",
+                "ranking"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "20"
+                }
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "status": "Unauthorized",
+          "code": 401,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"codigo\": \"NO_AUTENTICADO\",\n  \"mensaje\": \"Token ausente, vencido o inválido.\",\n  \"timestamp\": \"2026-12-01T19:30:00Z\",\n  \"ruta\": \"/api/v1/entrevistas\"\n}"
+        },
+        {
+          "name": "404 Not Found",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/convocatorias/3f6a9d02-1b4e-4c85-a7d3-9e0b2c5f8a19/ranking?page=0&size=20",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "convocatorias",
+                "3f6a9d02-1b4e-4c85-a7d3-9e0b2c5f8a19",
+                "ranking"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "20"
+                }
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "status": "Not Found",
+          "code": 404,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"codigo\": \"RECURSO_NO_ENCONTRADO\",\n  \"mensaje\": \"No existe el recurso solicitado.\",\n  \"timestamp\": \"2026-12-01T19:30:00Z\",\n  \"ruta\": \"/api/v1/evaluaciones/5a0b7e92-4c1d-4f68-b3a7-2d8e9f0c1b55/total\"\n}"
+        },
+        {
+          "name": "500 Internal Server Error",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/convocatorias/3f6a9d02-1b4e-4c85-a7d3-9e0b2c5f8a19/ranking?page=0&size=20",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "convocatorias",
+                "3f6a9d02-1b4e-4c85-a7d3-9e0b2c5f8a19",
+                "ranking"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "20"
+                }
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "status": "Internal Server Error",
+          "code": 500,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"codigo\": \"ERROR_INTERNO\",\n  \"mensaje\": \"Ocurrió un error inesperado. Intente más tarde.\",\n  \"timestamp\": \"2026-12-01T19:30:00Z\",\n  \"ruta\": \"/api/v1/entrevistas\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "GET /api/v1/evaluaciones/{evaluacionId}/total",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/evaluaciones/5a0b7e92-4c1d-4f68-b3a7-2d8e9f0c1b55/total",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "evaluaciones",
+            "5a0b7e92-4c1d-4f68-b3a7-2d8e9f0c1b55",
+            "total"
+          ]
+        },
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "200 OK",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/evaluaciones/5a0b7e92-4c1d-4f68-b3a7-2d8e9f0c1b55/total",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "evaluaciones",
+                "5a0b7e92-4c1d-4f68-b3a7-2d8e9f0c1b55",
+                "total"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"id\": \"5a0b7e92-4c1d-4f68-b3a7-2d8e9f0c1b55\",\n  \"postulacionId\": \"7d2f6c1e-3b8a-4c52-9a14-0e5b2f9d6a31\",\n  \"cumpleRequisitos\": true,\n  \"criterios\": [\n    {\n      \"criterio\": \"Títulos\",\n      \"puntaje\": 18.0\n    },\n    {\n      \"criterio\": \"Experiencia docente\",\n      \"puntaje\": 25.0\n    },\n    {\n      \"criterio\": \"Publicaciones afines\",\n      \"puntaje\": 12.0\n    },\n    {\n      \"criterio\": \"Cursos\",\n      \"puntaje\": 8.0\n    },\n    {\n      \"criterio\": \"Reconocimientos\",\n      \"puntaje\": 4.0\n    }\n  ],\n  \"puntajeEntrevista\": 25.0,\n  \"puntajeTotal\": 92.0,\n  \"actualizadoEn\": \"2026-12-01T19:30:00Z\"\n}"
+        },
+        {
+          "name": "400 Bad Request",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/evaluaciones/5a0b7e92-4c1d-4f68-b3a7-2d8e9f0c1b55/total",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "evaluaciones",
+                "5a0b7e92-4c1d-4f68-b3a7-2d8e9f0c1b55",
+                "total"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "status": "Bad Request",
+          "code": 400,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"codigo\": \"SOLICITUD_INVALIDA\",\n  \"mensaje\": \"Hay campos con datos no válidos.\",\n  \"detalles\": [\n    {\n      \"campo\": \"puntaje\",\n      \"motivo\": \"Debe ser un número mayor o igual a 0\"\n    }\n  ],\n  \"timestamp\": \"2026-12-01T19:30:00Z\",\n  \"ruta\": \"/api/v1/entrevistas\"\n}"
+        },
+        {
+          "name": "401 Unauthorized",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/evaluaciones/5a0b7e92-4c1d-4f68-b3a7-2d8e9f0c1b55/total",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "evaluaciones",
+                "5a0b7e92-4c1d-4f68-b3a7-2d8e9f0c1b55",
+                "total"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "status": "Unauthorized",
+          "code": 401,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"codigo\": \"NO_AUTENTICADO\",\n  \"mensaje\": \"Token ausente, vencido o inválido.\",\n  \"timestamp\": \"2026-12-01T19:30:00Z\",\n  \"ruta\": \"/api/v1/entrevistas\"\n}"
+        },
+        {
+          "name": "404 Not Found",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/evaluaciones/5a0b7e92-4c1d-4f68-b3a7-2d8e9f0c1b55/total",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "evaluaciones",
+                "5a0b7e92-4c1d-4f68-b3a7-2d8e9f0c1b55",
+                "total"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "status": "Not Found",
+          "code": 404,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"codigo\": \"RECURSO_NO_ENCONTRADO\",\n  \"mensaje\": \"No existe el recurso solicitado.\",\n  \"timestamp\": \"2026-12-01T19:30:00Z\",\n  \"ruta\": \"/api/v1/evaluaciones/5a0b7e92-4c1d-4f68-b3a7-2d8e9f0c1b55/total\"\n}"
+        },
+        {
+          "name": "500 Internal Server Error",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/evaluaciones/5a0b7e92-4c1d-4f68-b3a7-2d8e9f0c1b55/total",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "evaluaciones",
+                "5a0b7e92-4c1d-4f68-b3a7-2d8e9f0c1b55",
+                "total"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "status": "Internal Server Error",
+          "code": 500,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"codigo\": \"ERROR_INTERNO\",\n  \"mensaje\": \"Ocurrió un error inesperado. Intente más tarde.\",\n  \"timestamp\": \"2026-12-01T19:30:00Z\",\n  \"ruta\": \"/api/v1/entrevistas\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "PUT /api/v1/evaluaciones/{evaluacionId}/criterios",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/evaluaciones/5a0b7e92-4c1d-4f68-b3a7-2d8e9f0c1b55/criterios",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "evaluaciones",
+            "5a0b7e92-4c1d-4f68-b3a7-2d8e9f0c1b55",
+            "criterios"
+          ]
+        },
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"criterios\": [\n    {\n      \"criterio\": \"Títulos\",\n      \"puntaje\": 18.0\n    },\n    {\n      \"criterio\": \"Experiencia docente\",\n      \"puntaje\": 25.0\n    },\n    {\n      \"criterio\": \"Publicaciones afines\",\n      \"puntaje\": 12.0\n    },\n    {\n      \"criterio\": \"Cursos\",\n      \"puntaje\": 8.0\n    },\n    {\n      \"criterio\": \"Reconocimientos\",\n      \"puntaje\": 4.0\n    }\n  ]\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": [
+        {
+          "name": "400 Bad Request",
+          "originalRequest": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/evaluaciones/5a0b7e92-4c1d-4f68-b3a7-2d8e9f0c1b55/criterios",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "evaluaciones",
+                "5a0b7e92-4c1d-4f68-b3a7-2d8e9f0c1b55",
+                "criterios"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"criterios\": [\n    {\n      \"criterio\": \"Títulos\",\n      \"puntaje\": 18.0\n    },\n    {\n      \"criterio\": \"Experiencia docente\",\n      \"puntaje\": 25.0\n    },\n    {\n      \"criterio\": \"Publicaciones afines\",\n      \"puntaje\": 12.0\n    },\n    {\n      \"criterio\": \"Cursos\",\n      \"puntaje\": 8.0\n    },\n    {\n      \"criterio\": \"Reconocimientos\",\n      \"puntaje\": 4.0\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "Bad Request",
+          "code": 400,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"codigo\": \"SOLICITUD_INVALIDA\",\n  \"mensaje\": \"Hay campos con datos no válidos.\",\n  \"detalles\": [\n    {\n      \"campo\": \"puntaje\",\n      \"motivo\": \"Debe ser un número mayor o igual a 0\"\n    }\n  ],\n  \"timestamp\": \"2026-12-01T19:30:00Z\",\n  \"ruta\": \"/api/v1/entrevistas\"\n}"
+        },
+        {
+          "name": "401 Unauthorized",
+          "originalRequest": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/evaluaciones/5a0b7e92-4c1d-4f68-b3a7-2d8e9f0c1b55/criterios",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "evaluaciones",
+                "5a0b7e92-4c1d-4f68-b3a7-2d8e9f0c1b55",
+                "criterios"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"criterios\": [\n    {\n      \"criterio\": \"Títulos\",\n      \"puntaje\": 18.0\n    },\n    {\n      \"criterio\": \"Experiencia docente\",\n      \"puntaje\": 25.0\n    },\n    {\n      \"criterio\": \"Publicaciones afines\",\n      \"puntaje\": 12.0\n    },\n    {\n      \"criterio\": \"Cursos\",\n      \"puntaje\": 8.0\n    },\n    {\n      \"criterio\": \"Reconocimientos\",\n      \"puntaje\": 4.0\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "Unauthorized",
+          "code": 401,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"codigo\": \"NO_AUTENTICADO\",\n  \"mensaje\": \"Token ausente, vencido o inválido.\",\n  \"timestamp\": \"2026-12-01T19:30:00Z\",\n  \"ruta\": \"/api/v1/entrevistas\"\n}"
+        },
+        {
+          "name": "404 Not Found",
+          "originalRequest": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/evaluaciones/5a0b7e92-4c1d-4f68-b3a7-2d8e9f0c1b55/criterios",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "evaluaciones",
+                "5a0b7e92-4c1d-4f68-b3a7-2d8e9f0c1b55",
+                "criterios"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"criterios\": [\n    {\n      \"criterio\": \"Títulos\",\n      \"puntaje\": 18.0\n    },\n    {\n      \"criterio\": \"Experiencia docente\",\n      \"puntaje\": 25.0\n    },\n    {\n      \"criterio\": \"Publicaciones afines\",\n      \"puntaje\": 12.0\n    },\n    {\n      \"criterio\": \"Cursos\",\n      \"puntaje\": 8.0\n    },\n    {\n      \"criterio\": \"Reconocimientos\",\n      \"puntaje\": 4.0\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "Not Found",
+          "code": 404,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"codigo\": \"RECURSO_NO_ENCONTRADO\",\n  \"mensaje\": \"No existe el recurso solicitado.\",\n  \"timestamp\": \"2026-12-01T19:30:00Z\",\n  \"ruta\": \"/api/v1/evaluaciones/5a0b7e92-4c1d-4f68-b3a7-2d8e9f0c1b55/total\"\n}"
+        },
+        {
+          "name": "500 Internal Server Error",
+          "originalRequest": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/evaluaciones/5a0b7e92-4c1d-4f68-b3a7-2d8e9f0c1b55/criterios",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "evaluaciones",
+                "5a0b7e92-4c1d-4f68-b3a7-2d8e9f0c1b55",
+                "criterios"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"criterios\": [\n    {\n      \"criterio\": \"Títulos\",\n      \"puntaje\": 18.0\n    },\n    {\n      \"criterio\": \"Experiencia docente\",\n      \"puntaje\": 25.0\n    },\n    {\n      \"criterio\": \"Publicaciones afines\",\n      \"puntaje\": 12.0\n    },\n    {\n      \"criterio\": \"Cursos\",\n      \"puntaje\": 8.0\n    },\n    {\n      \"criterio\": \"Reconocimientos\",\n      \"puntaje\": 4.0\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "Internal Server Error",
+          "code": 500,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"codigo\": \"ERROR_INTERNO\",\n  \"mensaje\": \"Ocurrió un error inesperado. Intente más tarde.\",\n  \"timestamp\": \"2026-12-01T19:30:00Z\",\n  \"ruta\": \"/api/v1/entrevistas\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "POST /api/v1/entrevistas",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/entrevistas",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "entrevistas"
+          ]
+        },
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"postulacionId\": \"7d2f6c1e-3b8a-4c52-9a14-0e5b2f9d6a31\",\n  \"fecha\": \"2026-12-10\",\n  \"puntaje\": 25.0,\n  \"observaciones\": \"Domina los contenidos de la asignatura y la planificación de clase.\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": [
+        {
+          "name": "201 Created",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/entrevistas",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "entrevistas"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"postulacionId\": \"7d2f6c1e-3b8a-4c52-9a14-0e5b2f9d6a31\",\n  \"fecha\": \"2026-12-10\",\n  \"puntaje\": 25.0,\n  \"observaciones\": \"Domina los contenidos de la asignatura y la planificación de clase.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "Created",
+          "code": 201,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"id\": \"9b3d5f70-6e2a-4d81-a5c9-3e7f1b0d2c68\",\n  \"postulacionId\": \"7d2f6c1e-3b8a-4c52-9a14-0e5b2f9d6a31\",\n  \"fecha\": \"2026-12-10\",\n  \"puntaje\": 25.0,\n  \"observaciones\": \"Domina los contenidos de la asignatura y la planificación de clase.\"\n}"
+        },
+        {
+          "name": "400 Bad Request",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/entrevistas",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "entrevistas"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"postulacionId\": \"7d2f6c1e-3b8a-4c52-9a14-0e5b2f9d6a31\",\n  \"fecha\": \"2026-12-10\",\n  \"puntaje\": 25.0,\n  \"observaciones\": \"Domina los contenidos de la asignatura y la planificación de clase.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "Bad Request",
+          "code": 400,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"codigo\": \"SOLICITUD_INVALIDA\",\n  \"mensaje\": \"Hay campos con datos no válidos.\",\n  \"detalles\": [\n    {\n      \"campo\": \"puntaje\",\n      \"motivo\": \"Debe ser un número mayor o igual a 0\"\n    }\n  ],\n  \"timestamp\": \"2026-12-01T19:30:00Z\",\n  \"ruta\": \"/api/v1/entrevistas\"\n}"
+        },
+        {
+          "name": "401 Unauthorized",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/entrevistas",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "entrevistas"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"postulacionId\": \"7d2f6c1e-3b8a-4c52-9a14-0e5b2f9d6a31\",\n  \"fecha\": \"2026-12-10\",\n  \"puntaje\": 25.0,\n  \"observaciones\": \"Domina los contenidos de la asignatura y la planificación de clase.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "Unauthorized",
+          "code": 401,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"codigo\": \"NO_AUTENTICADO\",\n  \"mensaje\": \"Token ausente, vencido o inválido.\",\n  \"timestamp\": \"2026-12-01T19:30:00Z\",\n  \"ruta\": \"/api/v1/entrevistas\"\n}"
+        },
+        {
+          "name": "404 Not Found",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/entrevistas",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "entrevistas"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"postulacionId\": \"7d2f6c1e-3b8a-4c52-9a14-0e5b2f9d6a31\",\n  \"fecha\": \"2026-12-10\",\n  \"puntaje\": 25.0,\n  \"observaciones\": \"Domina los contenidos de la asignatura y la planificación de clase.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "Not Found",
+          "code": 404,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"codigo\": \"RECURSO_NO_ENCONTRADO\",\n  \"mensaje\": \"No existe el recurso solicitado.\",\n  \"timestamp\": \"2026-12-01T19:30:00Z\",\n  \"ruta\": \"/api/v1/evaluaciones/5a0b7e92-4c1d-4f68-b3a7-2d8e9f0c1b55/total\"\n}"
+        },
+        {
+          "name": "500 Internal Server Error",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/entrevistas",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "entrevistas"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"postulacionId\": \"7d2f6c1e-3b8a-4c52-9a14-0e5b2f9d6a31\",\n  \"fecha\": \"2026-12-10\",\n  \"puntaje\": 25.0,\n  \"observaciones\": \"Domina los contenidos de la asignatura y la planificación de clase.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "Internal Server Error",
+          "code": 500,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"codigo\": \"ERROR_INTERNO\",\n  \"mensaje\": \"Ocurrió un error inesperado. Intente más tarde.\",\n  \"timestamp\": \"2026-12-01T19:30:00Z\",\n  \"ruta\": \"/api/v1/entrevistas\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "POST /api/v1/convocatorias/{convocatoriaId}/informes",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/convocatorias/3f6a9d02-1b4e-4c85-a7d3-9e0b2c5f8a19/informes",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "convocatorias",
+            "3f6a9d02-1b4e-4c85-a7d3-9e0b2c5f8a19",
+            "informes"
+          ]
+        },
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"formato\": \"pdf\",\n  \"incluirRanking\": true\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": [
+        {
+          "name": "201 Created",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/convocatorias/3f6a9d02-1b4e-4c85-a7d3-9e0b2c5f8a19/informes",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "convocatorias",
+                "3f6a9d02-1b4e-4c85-a7d3-9e0b2c5f8a19",
+                "informes"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"formato\": \"pdf\",\n  \"incluirRanking\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "Created",
+          "code": 201,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"id\": \"2e8c4a16-7f5b-4b93-9d20-8a1c6e3f5b77\",\n  \"convocatoriaId\": \"3f6a9d02-1b4e-4c85-a7d3-9e0b2c5f8a19\",\n  \"formato\": \"pdf\",\n  \"generadoEn\": \"2026-12-15T10:00:00Z\",\n  \"urlDescarga\": \"/api/v1/informes/2e8c4a16-7f5b-4b93-9d20-8a1c6e3f5b77\"\n}"
+        },
+        {
+          "name": "400 Bad Request",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/convocatorias/3f6a9d02-1b4e-4c85-a7d3-9e0b2c5f8a19/informes",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "convocatorias",
+                "3f6a9d02-1b4e-4c85-a7d3-9e0b2c5f8a19",
+                "informes"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"formato\": \"pdf\",\n  \"incluirRanking\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "Bad Request",
+          "code": 400,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"codigo\": \"SOLICITUD_INVALIDA\",\n  \"mensaje\": \"Hay campos con datos no válidos.\",\n  \"detalles\": [\n    {\n      \"campo\": \"puntaje\",\n      \"motivo\": \"Debe ser un número mayor o igual a 0\"\n    }\n  ],\n  \"timestamp\": \"2026-12-01T19:30:00Z\",\n  \"ruta\": \"/api/v1/entrevistas\"\n}"
+        },
+        {
+          "name": "401 Unauthorized",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/convocatorias/3f6a9d02-1b4e-4c85-a7d3-9e0b2c5f8a19/informes",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "convocatorias",
+                "3f6a9d02-1b4e-4c85-a7d3-9e0b2c5f8a19",
+                "informes"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"formato\": \"pdf\",\n  \"incluirRanking\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "Unauthorized",
+          "code": 401,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"codigo\": \"NO_AUTENTICADO\",\n  \"mensaje\": \"Token ausente, vencido o inválido.\",\n  \"timestamp\": \"2026-12-01T19:30:00Z\",\n  \"ruta\": \"/api/v1/entrevistas\"\n}"
+        },
+        {
+          "name": "404 Not Found",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/convocatorias/3f6a9d02-1b4e-4c85-a7d3-9e0b2c5f8a19/informes",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "convocatorias",
+                "3f6a9d02-1b4e-4c85-a7d3-9e0b2c5f8a19",
+                "informes"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"formato\": \"pdf\",\n  \"incluirRanking\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "Not Found",
+          "code": 404,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"codigo\": \"RECURSO_NO_ENCONTRADO\",\n  \"mensaje\": \"No existe el recurso solicitado.\",\n  \"timestamp\": \"2026-12-01T19:30:00Z\",\n  \"ruta\": \"/api/v1/evaluaciones/5a0b7e92-4c1d-4f68-b3a7-2d8e9f0c1b55/total\"\n}"
+        },
+        {
+          "name": "500 Internal Server Error",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/convocatorias/3f6a9d02-1b4e-4c85-a7d3-9e0b2c5f8a19/informes",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "convocatorias",
+                "3f6a9d02-1b4e-4c85-a7d3-9e0b2c5f8a19",
+                "informes"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"formato\": \"pdf\",\n  \"incluirRanking\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "Internal Server Error",
+          "code": 500,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"codigo\": \"ERROR_INTERNO\",\n  \"mensaje\": \"Ocurrió un error inesperado. Intente más tarde.\",\n  \"timestamp\": \"2026-12-01T19:30:00Z\",\n  \"ruta\": \"/api/v1/entrevistas\"\n}"
+        }
+      ]
+    }
+  ]
+}
