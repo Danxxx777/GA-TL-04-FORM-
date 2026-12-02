@@ -1,0 +1,18 @@
+{
+  "info": {
+    "name": "SSDC - GA-TL-04",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Base de la colección del taller GA-TL-04. Las solicitudes y sus ejemplos se incorporarán a partir del contrato OpenAPI acordado por el equipo. La autenticación de cada solicitud deberá coincidir con el contrato."
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "item": []
+}
