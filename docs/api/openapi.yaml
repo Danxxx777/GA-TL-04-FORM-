@@ -17,7 +17,180 @@ tags:
   - name: Convocatorias
 security:
   - bearerAuth: []
-paths: {}
+paths:
+  /api/v1/convocatorias/{convocatoriaId}/ranking:
+    get:
+      tags:
+      - Convocatorias
+      summary: Consultar el ranking paginado de una convocatoria
+      operationId: listarRankingConvocatoria
+      description: Consulto los postulantes ordenados de mayor a menor puntaje total. La marca cumpleRequisitos
+        permite distinguir a quienes no cumplen los requisitos. Recibo convocatoriaId en la ruta y page
+        y size en la consulta; no se requiere cuerpo. Una convocatoria existente sin resultados o una
+        página fuera del listado devuelve 200 con items vacío. Si la convocatoria no existe, devuelve
+        404.
+      x-requisitos-funcionales:
+      - RF-08
+      parameters:
+      - $ref: '#/components/parameters/ConvocatoriaId'
+      - $ref: '#/components/parameters/Pagina'
+      - $ref: '#/components/parameters/Tamanio'
+      responses:
+        '200':
+          description: Ranking paginado de la convocatoria.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginaRanking'
+              example:
+                items:
+                - posicion: 1
+                  postulacionId: 7d2f6c1e-3b8a-4c52-9a14-0e5b2f9d6a31
+                  postulante: Andrea Paola Mendoza Cedeño
+                  puntajeTotal: 92.0
+                  cumpleRequisitos: true
+                - posicion: 2
+                  postulacionId: 1c9e4a8b-5d3f-4e77-8b02-6f1a3c7d9e44
+                  postulante: Luis Fernando Vera Intriago
+                  puntajeTotal: 88.0
+                  cumpleRequisitos: true
+                page: 0
+                size: 20
+                totalElements: 2
+                totalPages: 1
+        '400':
+          description: Identificador o parámetros de consulta inválidos.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                codigo: SOLICITUD_INVALIDA
+                mensaje: Hay campos con datos no válidos.
+                detalles:
+                - campo: page
+                  motivo: Debe ser un entero mayor o igual a 0
+                timestamp: '2026-12-01T19:30:00Z'
+                ruta: /api/v1/convocatorias/3f6a9d02-1b4e-4c85-a7d3-9e0b2c5f8a19/ranking
+        '401':
+          description: Token JWT ausente, vencido o inválido.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                codigo: NO_AUTENTICADO
+                mensaje: Token ausente, vencido o inválido.
+                timestamp: '2026-12-01T19:30:00Z'
+                ruta: /api/v1/convocatorias/3f6a9d02-1b4e-4c85-a7d3-9e0b2c5f8a19/ranking
+        '404':
+          description: La convocatoria no existe.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                codigo: RECURSO_NO_ENCONTRADO
+                mensaje: No existe el recurso solicitado.
+                timestamp: '2026-12-01T19:30:00Z'
+                ruta: /api/v1/convocatorias/3f6a9d02-1b4e-4c85-a7d3-9e0b2c5f8a19/ranking
+        '500':
+          description: Error inesperado al consultar los datos.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                codigo: ERROR_INTERNO
+                mensaje: Ocurrió un error inesperado. Intente más tarde.
+                timestamp: '2026-12-01T19:30:00Z'
+                ruta: /api/v1/convocatorias/3f6a9d02-1b4e-4c85-a7d3-9e0b2c5f8a19/ranking
+  /api/v1/evaluaciones/{evaluacionId}/total:
+    get:
+      tags:
+      - Evaluaciones
+      summary: Consultar el total de una evaluación
+      operationId: consultarTotalEvaluacion
+      description: Consulto una evaluación por su identificador y obtengo los puntajes por criterio, el
+        puntaje de entrevista y el total calculado. El total debe coincidir con la suma de los criterios
+        y la entrevista. Recibo evaluacionId en la ruta; no se requiere cuerpo. La consulta no modifica
+        ni recalcula datos mediante una operación de escritura.
+      x-requisitos-funcionales:
+      - RF-06
+      parameters:
+      - $ref: '#/components/parameters/EvaluacionId'
+      responses:
+        '200':
+          description: Evaluación con el detalle y el total de puntajes.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Evaluacion'
+              example:
+                id: 5a0b7e92-4c1d-4f68-b3a7-2d8e9f0c1b55
+                postulacionId: 7d2f6c1e-3b8a-4c52-9a14-0e5b2f9d6a31
+                cumpleRequisitos: true
+                criterios:
+                - criterio: Títulos
+                  puntaje: 18.0
+                - criterio: Experiencia docente
+                  puntaje: 25.0
+                - criterio: Publicaciones afines
+                  puntaje: 12.0
+                - criterio: Cursos
+                  puntaje: 8.0
+                - criterio: Reconocimientos
+                  puntaje: 4.0
+                puntajeEntrevista: 25.0
+                puntajeTotal: 92.0
+                actualizadoEn: '2026-12-01T19:30:00Z'
+        '400':
+          description: Identificador o parámetros de consulta inválidos.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                codigo: SOLICITUD_INVALIDA
+                mensaje: Hay campos con datos no válidos.
+                detalles:
+                - campo: evaluacionId
+                  motivo: Debe tener formato UUID
+                timestamp: '2026-12-01T19:30:00Z'
+                ruta: /api/v1/evaluaciones/5a0b7e92-4c1d-4f68-b3a7-2d8e9f0c1b55/total
+        '401':
+          description: Token JWT ausente, vencido o inválido.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                codigo: NO_AUTENTICADO
+                mensaje: Token ausente, vencido o inválido.
+                timestamp: '2026-12-01T19:30:00Z'
+                ruta: /api/v1/evaluaciones/5a0b7e92-4c1d-4f68-b3a7-2d8e9f0c1b55/total
+        '404':
+          description: La evaluación no existe.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                codigo: RECURSO_NO_ENCONTRADO
+                mensaje: No existe el recurso solicitado.
+                timestamp: '2026-12-01T19:30:00Z'
+                ruta: /api/v1/evaluaciones/5a0b7e92-4c1d-4f68-b3a7-2d8e9f0c1b55/total
+        '500':
+          description: Error inesperado al consultar los datos.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                codigo: ERROR_INTERNO
+                mensaje: Ocurrió un error inesperado. Intente más tarde.
+                timestamp: '2026-12-01T19:30:00Z'
+                ruta: /api/v1/evaluaciones/5a0b7e92-4c1d-4f68-b3a7-2d8e9f0c1b55/total
 components:
   securitySchemes:
     bearerAuth:
